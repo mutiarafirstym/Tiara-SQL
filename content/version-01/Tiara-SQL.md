@@ -1,7 +1,7 @@
 ---
 date: 2026-12-27 T09:00:00+07:00
-title: "title"
-group: ""
+title: "SQL Auto Increment"
+group: "SQL"
 sorts: 1
 terms: "programing"
 owner: Mutiara Firsty Medinna
@@ -12,20 +12,20 @@ description: "content description"
 Contain  general explanation
 
 ## Attribute
-Contain attribute of documentation
+- AUTO_INCREMENT: Mengisi nomor secara otomatis
+- PRIMARY KEY:	Menjaga agar ID unik dan tidak kosong
+- ALTER TABLE ... AUTO_INCREMENT = n	Mengatur nomor berikutnya
+- LAST_INSERT_ID():	Mengambil ID otomatis terakhir pada koneksi yang sedang dipakai
+
 ## Example
 
-Conain of example of code
-
-###  code snipet 1
-
-###  code snipet 2
-
-###  code snipet 3
-
-###  code snipet 4
-
-###  code snipet 5
+### Membuat tabel dengan kolom tanggal
+```
+CREATE TABLE acara (
+    nama VARCHAR(50),
+    tanggal DATE
+);
+```
 
 ## Security and Privacy
 
