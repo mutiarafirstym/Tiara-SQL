@@ -124,7 +124,7 @@ DROP VIEW nilai_lulus;
 
 ## Technical Summary
 - Satu tabel hanya boleh punya satu kolom IDENTITY.
-- IDENTITY tidak menjamin keunikan, gunakan PRIMARY KEY atau UNIQUE.
+- IDENTITY tidak menjamin keunikan, disarankan untuk gunakan PRIMARY KEY atau UNIQUE.
 - Di kolom DATETIME, perbandingan dengan tanggal saja hanya cocok dengan jam 00:00.
 - View biasa tidak menyimpan salinan data.
 
