@@ -193,7 +193,14 @@ void main() {
 ```
 #### Code Snipet 2: `base` class
 ```
-SELECT * FROM daftar_nama;
+base class Kendaraan {
+  void jalan() => print('Berjalan');
+}
+base class Mobil extends Kendaraan {}
+
+void main() {
+  Mobil().jalan();
+}
 ```
 #### Code Snipet 3: `interface` class
 ```
