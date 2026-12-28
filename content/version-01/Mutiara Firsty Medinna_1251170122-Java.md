@@ -7,8 +7,6 @@ terms: "programming"
 owner: Mutiara Firsty Medinna
 description: "Penjelasan dan contoh I/O Streams pada Java"
 ---
-Date
----
 
 ## General
 ### I/O Streams
