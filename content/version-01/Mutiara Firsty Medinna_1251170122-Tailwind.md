@@ -7,8 +7,6 @@ terms: "programming"
 owner: Mutiara Firsty Medinna
 description: "Penjelasan dan contoh tracking dan leading pada Tailwind CSS v2"
 ---
-Date
----
 
 ## General
 OPTIMIZE TABLE yaitu adalah perintah mariaDB untuk merawat tabel, fungsi utamanya ada dua:
