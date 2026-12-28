@@ -21,140 +21,198 @@ Date
 - Menjalankan JavaScript secara paralel di beberapa thread. Cocok untuk perhitungan berat agar thread utama tidak terhambat.
 
 ## Attribute
-
+- `exec()` / `execFile()`: Menjalankan perintah dan menampung hasilnya
+- `spawn()`:	Menjalankan proses dengan output bertahap
+- `fork()`: Proses Node.js baru dengan jalur pesan
+- `cluster.isPrimary`:	Mengecek proses utama
+- `cluster.fork()`	Membuat worker
+- `new Worker()`: Membuat worker thread
+- `postMessage()`:	Mengirim pesan antar thread
 
 
 ## Example
 
-### CSS Colors 
-#### Code Snipet 1: Nama warna
+### Child Process Module 
+#### Code Snipet 1: `exec()`: menjalankan perintah
 ```
-<p style="color: tomato">Tomato</p>
+const { exec } = require('child_process');
+
+exec('node --version', (err, stdout) => {
+  if (err) throw err;
+  console.log(stdout);
+});
 ```
-#### Code Snipet 2: HEX
+#### Code Snipet 2: `execFile()` menjalankan program tanpa shell
 ```
-<p style="color: #ff6347">HEX</p>
+const { execFile } = require('child_process');
+
+execFile('node', ['--version'], (err, stdout) => {
+  if (err) throw err;
+  console.log(stdout);
+});
 ```
-#### Code Snipet 3: RGB
+#### Code Snipet 3: `spawn()` menerima output secara bertahap
 ```
 
 ```
-#### Code Snipet 4: HSL
+#### Code Snipet 4: `close` untuk melihat kode keluar
 ```
-<p style="color: hsl(9, 100%, 64%)">HSL</p>
+const { spawn } = require('child_process');
+
+const child = spawn('node', ['-e', 'process.exit(0)']);
+child.on('close', (code) => console.log(`Selesai dengan kode ${code}`));
 ```
-#### Code Snipet 5: RGBA (warna transparan)
+#### Code Snipet 5: `fork() proses Node.js baru yang bisa bertukar pesan`
 ```
-<p style="background-color: rgba(255, 99, 71, 0.5)">Transparan 50%</p>
+const { fork } = require('child_process');
+
+if (process.argv[2] === 'anak') {
+  process.send('Halo dari anak');
+  process.disconnect();
+} else {
+  const child = fork(__filename, ['anak']);
+  child.on('message', (pesan) => console.log(pesan));
+}
 ```
-### CSS Color Keywords
-#### Code Snipet 1: `transparent`
+### Cluster Module
+#### Code Snipet 1: Membuat 1 worker
 ```
-<div style="background-color: transparent; border: 2px solid black">Latar transparan</div>
+const cluster = require('cluster');
+
+if (cluster.isPrimary) {
+  cluster.fork();
+} else {
+  console.log('Saya worker');
+  process.exit();
+}
 ```
-#### Code Snipet 2: `current color` di border
+#### Code Snipet 2: Membuat beberapa worker
 ```
-<div style="color: blue; border: 5px solid currentcolor">Biru</div>
+const cluster = require('cluster');
+
+if (cluster.isPrimary) {
+  for (let i = 0; i < 3; i++) cluster.fork();
+} else {
+  console.log(`Worker ${process.pid}`);
+  process.exit();
+}
 ```
-#### Code Snipet 3: `current color` di bayangan
+#### Code Snipet 3: Mengetahui worker selesai
 ```
-<div style="color: green; box-shadow: 0 0 15px currentcolor">Hijau</div>
+const cluster = require('cluster');
+
+if (cluster.isPrimary) {
+  cluster.fork();
+  cluster.on('exit', (worker) => console.log(`Worker ${worker.id} selesai`));
+} else {
+  process.exit();
+}
 ```
-#### Code Snipet 4: `inherit` di warna
+#### Code Snipet 4: Mengirim pesan dari worker
 ```
-<div style="color: purple"><a href="#" style="color: inherit">Tautan ungu</a></div>
+const cluster = require('cluster');
+
+if (cluster.isPrimary) {
+  const worker = cluster.fork();
+  worker.on('message', (pesan) => {
+    console.log(pesan);
+    worker.kill();
+  });
+} else {
+  process.send('Halo dari worker');  
+}
 ```
-#### Code Snipet 5: `inherit` di border
+#### Code Snipet 5: Server yang berbagi dengan port
+```const cluster = require('cluster');
+
+const http = require('http');
+
+if (cluster.isPrimary) {
+  cluster.fork();
+  cluster.fork();
+} else {
+  http.createServer((req, res) => res.end(`Worker ${process.pid}`)).listen(3000);
+}
 ```
-<div style="border: 2px solid red"><span style="border: inherit">Ikut induk</span></div>
+### Worker Threads
+#### Code Snipet 1: Membuat worker thread
 ```
-### Gradient Linear
-#### Code Snipet 1: dari atas ke bawah
+const { Worker, isMainThread } = require('worker_threads');
+
+if (isMainThread) {
+  new Worker(__filename);
+} else {
+  console.log('Halo dari thread');
+}
 ```
-<div style="height:150px; background-image: linear-gradient(red, yellow)"></div>
+#### Code Snipet 2: Mengirim pesan dari thread utama
 ```
-#### Code Snipet 2: dari kiri ke kanan
+const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
+
+if (isMainThread) {
+  new Worker(__filename).on('message', (pesan) => console.log(pesan));
+} else {
+  parentPort.postMessage('Selesai');
+}
 ```
-<div style="height:150px; background-image: linear-gradient(to right, red, yellow)"></div>
+#### Code Snipet 3: Mengirim data dengan workerData
 ```
-#### Code Snipet 3: diagonal
+const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
+
+if (isMainThread) {
+  new Worker(__filename, { workerData: 'Budi' });
+} else {
+  console.log(`Halo ${workerData}`);
+}
 ```
-<div style="height:150px; background-image: linear-gradient(to bottom right, red, yellow)"></div>
+#### Code Snipet 4: Perhitungan di worker
 ```
-#### Code Snipet 4: memakai sudut
+const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
+
+if (isMainThread) {
+  new Worker(__filename, { workerData: 100 })
+    .on('message', (hasil) => console.log(hasil)); // 5050
+} else {
+  let total = 0;
+  for (let i = 1; i <= workerData; i++) total += i;
+  parentPort.postMessage(total);
+}
 ```
-<div style="height:150px; background-image: linear-gradient(45deg, blue, white)"></div>
+#### Code Snipet 5: Komunikasi dua arah
 ```
-#### Code Snipet 5: gradasi yang berulang
-```
-<div style="height:150px; background-image: repeating-linear-gradient(red, yellow 10%, green 20%)"></div>
-```
-### Gradient Radial
-#### Code Snipet 1: radial sederhana
-```
-<div style="height:150px; background-image: radial-gradient(red, yellow, green)"></div>
-```
-#### Code Snipet 2: bentuk lingkaran
-```
-<div style="height:150px; background-image: radial-gradient(circle, red, yellow, green)"></div>
-```
-#### Code Snipet 3: posisi warna berbeda
-```
-<div style="height:150px; background-image: radial-gradient(red 5%, yellow 15%, green 60%)"></div>
-```
-#### Code Snipet 4: mengatur titik pusat
-```
-<div style="height:150px; background-image: radial-gradient(circle at 20% 30%, white, blue)"></div>
-```
-#### Code Snipet 5: gradasi berulang
-```
-<div style="height:150px; background-image: repeating-radial-gradient(red, yellow 10%, green 15%)"></div>
-```
-### Conic Gradient
-#### Code Snipet 1: Tiga warna
-```
-<div style="height:150px; background-image: conic-gradient(red, yellow, green)"></div>
-```
-#### Code Snipet 2: Lima warna
-```
-<div style="height:150px; background-image: conic-gradient(red, yellow, green, blue, black)"></div>
-```
-#### Code Snipet 3: Dengan derajat
-```
-<div style="height:150px; background-image: conic-gradient(red 45deg, yellow 90deg, green 210deg)"></div>
-```
-#### Code Snipet 4: Sudut awal
-```
-<div style="height:150px; background-image: conic-gradient(from 90deg, red, yellow, green)"></div>
-```
-#### Code Snipet 5: Diagram lingkaran
-```
-<div style="width:150px; height:150px; border-radius:50%; background-image: conic-gradient(red 0deg 120deg, yellow 120deg 240deg, green 240deg 360deg)"></div>
+const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
+
+if (isMainThread) {
+  const worker = new Worker(__filename);
+  worker.on('message', (pesan) => console.log(pesan));
+  worker.postMessage('Ping');
+} else {
+  parentPort.once('message', (pesan) => parentPort.postMessage(`${pesan} - Pong`));
+}
 ```
 
 ## Security and Privacy
-- Tidak ada dampak keamanan yang cukup signifikan dari contoh di atas. Untuk mempermudah membaca, pastikan kontras teks cukup.
+- Jangan memasukkan input pengguna langsung ke exec() karena bisa terjadi command injection.
 
 ## Technical Summary
-- Gradient dianggap gambar, jadi tidak bisa dipakai di background-color.
+- Child Process dan Cluster memakai proses terpisah dengan memori masing-masing.
+- Worker Threads berjalan dalam satu proses dan bisa berbagi memori.
 
 ## Spesifications
-- Bahasa: CSS
+- Bahasa: Node.js atau lebih baru
 
 
 ## Compability
 Teknologi | Keterangan | 
 | --- | --- | 
-| Browser | Mendukung| 
-| Internet Explorer | Tidak mendukung Conic Gradient | 
+| Node.js | Didukung | 
+| Browser | Tidak tersedia | 
 
 
 ## Reference
-- W3Schools. (n.d.). CSS colors. https://www.w3schools.com/css/css_colors.asp
-- W3Schools. (n.d.). CSS color keywords. https://www.w3schools.com/css/css_colors_keywords.asp
-- W3Schools. (n.d.). CSS gradients. https://www.w3schools.com/css/css3_gradients.asp
-- W3Schools. (n.d.). CSS radial-gradient() function. https://www.w3schools.com/cssref/func_radial-gradient.php
-- W3Schools. (n.d.). CSS conic gradients. https://www.w3schools.com/css/css3_gradients_conic.asp
+- W3Schools. (n.d.). Node.js child process module. https://www.w3schools.com/nodejs/nodejs_child_process.asp
+- W3Schools. (n.d.). Node.js cluster module. https://www.w3schools.com/nodejs/nodejs_cluster.asp
+- W3Schools. (n.d.). Node.js worker threads module. https://www.w3schools.com/nodejs/nodejs_worker_threads.asp
 
 
 
