@@ -7,8 +7,6 @@ terms: "programming"
 owner: Mutiara Firsty Medinna
 description: "Penjelasan dan contoh Colors (advanced) & gradient pada CSS"
 ---
-Date
----
 
 ## General
 ### CSS Colors
