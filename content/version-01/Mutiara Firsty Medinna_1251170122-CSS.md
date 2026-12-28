@@ -27,8 +27,12 @@ Date
 - Perpindahan warna yang berputar mengelilingi titik pusat, minimal warnanya seperti Linear Gradient dan Conic Gradient, yaitu 2 warna
 
 ## Attribute
-
-
+`color`: Warna teks
+`background-color`: Warna latar
+`background-image`: Tempat menaruh gradient
+`linear-gradient()`: Gradasi lurus
+`radial-gradient()`: Gradasi dari pusat
+`conic-gradient()`: Gradasi berputar
 
 ## Example
 
