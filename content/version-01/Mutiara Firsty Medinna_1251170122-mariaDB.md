@@ -7,8 +7,6 @@ terms: "programming"
 owner: Mutiara Firsty Medinna
 description: "Penjelasan dan contoh OPTIMIZE TABLE pada mariaDB"
 ---
-Date
----
 
 ## General
 OPTIMIZE TABLE yaitu adalah perintah mariaDB untuk merawat tabel, fungsi utamanya ada dua:
