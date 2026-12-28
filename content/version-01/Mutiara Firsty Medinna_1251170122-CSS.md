@@ -11,422 +11,156 @@ Date
 ---
 
 ## General
-### I/O Streams
-- I/O Streams (Input/Output) dipakai untuk membaca dan menulis data. Beda dengan file yang hanya mengurus informasi dari file, stream membaca dan menulis isinya. Ada 2 jenis stream: byte stream unutuk data biner dan character stream untuk teks.
+### CSS Colors
+- CSS Colors yaitu warna di CSS yang bisa ditulis dengan nama warna (HEX, RGB, HSL, RGBA atau HSLA)
   
-### FileInputStream
+### CSS Color Keywords
 - Untuk membaca data file sebagai byte. `read()` yaitu untuk mengembalikan -1 jika data sudah habis
 
-### FileOutputStream
-- Menulis data byte ke file, isi file lama ditimpa dan berikan `true` sebagai argumen yang kedua
+### Linear Gradient
+- Adalah perpindahan warna yang mengikuti garis lurus ke bawah, ke atas, kiri, kanan, atau diagonal. Minimal dua warna 
 
-### BufferedReader
-- Yaitu untuk membaca teks dengan buffer secara lebih cepat, dan bisa membaca perbaris dengan `readLine(), biasanya dipasangkan dengan `FileReader`
+### Radial Gradient
+- Yaitu perpindahan warna menyebar dari titik pusat. Sama seperti Linear Gradient, minimal dua warna dengan bentuk elips
 
-### BufferedWriter
-- Untuk menulis teks dengan buffer. `newLine()` membuat baris baru, biasanya dipasangkan dengan `FileWriter`
+### Conic Gradient
+- Perpindahan warna yang berputar mengelilingi titik pusat, minimal warnanya seperti Linear Gradient dan Conic Gradient, yaitu 2 warna
 
 ## Attribute
-- `read()`:	Membaca satu byte atau karakter
-- `write()`: Menulis data
-- `readLine()`:	Membaca satu baris
-- `newLine()`: Membuat baris baru
-- `flush()`: Mengosongkan buffer ke tujuan
-- `try`: Mencoba untuk menjalankan kode
-- `catch: Membenarkan yang error
-- `close()`: Menutup stream
+
 
 
 ## Example
 
-### I/O Streams
-#### Code Snipet 1: Menulis byte, sebagai output stream
+### CSS Colors 
+#### Code Snipet 1: Nama warna
 ```
-import java.io.*;
+<p style="color: tomato">Tomato</p>
+```
+#### Code Snipet 2: HEX
+```
+<p style="color: #ff6347">HEX</p>
+```
+#### Code Snipet 3: RGB
+```
 
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (OutputStream out = new FileOutputStream("a.txt")) {
-            out.write(65); // huruf A
-        }
-    }
-}
 ```
-#### Code Snipet 2: Menulis lalu membaca byte
+#### Code Snipet 4: HSL
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("a.txt")) {
-            w.write("Halo");
-        }
-        try (InputStream in = new FileInputStream("a.txt")) {
-            System.out.println((char) in.read()); // H
-        }
-    }
-}
-}
+<p style="color: hsl(9, 100%, 64%)">HSL</p>
 ```
-#### Code Snipet 3: Menulis teks (character stream)
+#### Code Snipet 5: RGBA (warna transparan)
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("b.txt")) {
-            w.write("Belajar Java");
-        }
-        System.out.println("Selesai");
-    }
-}
+<p style="background-color: rgba(255, 99, 71, 0.5)">Transparan 50%</p>
 ```
-#### Code Snipet 4: Membaca teks (character stream)
+### CSS Color Keywords
+#### Code Snipet 1: `transparent`
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("b.txt")) {
-            w.write("Java");
-        }
-        try (Reader r = new FileReader("b.txt")) {
-            int c;
-            while ((c = r.read()) != -1) System.out.print((char) c);
-        }
-    }
-}
+<div style="background-color: transparent; border: 2px solid black">Latar transparan</div>
 ```
-#### Code Snipet 5: Menangani yang error dengan try dan catch
+#### Code Snipet 2: `current color` di border
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("in.txt")) {
-            w.write("Java");
-        }
-        try (FileInputStream in = new FileInputStream("in.txt")) {
-            System.out.println((char) in.read()); // J
-        }
-    }
-}
-}
+<div style="color: blue; border: 5px solid currentcolor">Biru</div>
 ```
-### FileInputStream
-#### Code Snipet 1: Membaca satu byte
+#### Code Snipet 3: `current color` di bayangan
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("in.txt")) {
-            w.write("Java");
-        }
-        try (FileInputStream in = new FileInputStream("in.txt")) {
-            System.out.println((char) in.read()); // J
-        }
-    }
-}
+<div style="color: green; box-shadow: 0 0 15px currentcolor">Hijau</div>
 ```
-#### Code Snipet 2: Membaca sampai file akhir
+#### Code Snipet 4: `inherit` di warna
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("in.txt")) {
-            w.write("Halo dunia");
-        }
-        try (FileInputStream in = new FileInputStream("in.txt")) {
-            int i;
-            while ((i = in.read()) != -1) System.out.print((char) i);
-        }
-    }
-}
+<div style="color: purple"><a href="#" style="color: inherit">Tautan ungu</a></div>
 ```
-#### Code Snipet 3: Membaca ke dalam array
+#### Code Snipet 5: `inherit` di border
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("in.txt")) {
-            w.write("Halo");
-        }
-        try (FileInputStream in = new FileInputStream("in.txt")) {
-            byte[] data = new byte[100];
-            int n = in.read(data);
-            System.out.println(new String(data, 0, n));
-        }
-    }
-}
+<div style="border: 2px solid red"><span style="border: inherit">Ikut induk</span></div>
 ```
-#### Code Snipet 4: Menghitung jumlah byte
+### Gradient Linear
+#### Code Snipet 1: dari atas ke bawah
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("in.txt")) {
-            w.write("12345");
-        }
-        try (FileInputStream in = new FileInputStream("in.txt")) {
-            System.out.println(in.readAllBytes().length); // 5
-        }
-    }
-}
+<div style="height:150px; background-image: linear-gradient(red, yellow)"></div>
 ```
-#### Code Snipet 5: Melewati beberapa byte
+#### Code Snipet 2: dari kiri ke kanan
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("in.txt")) {
-            w.write("12345");
-        }
-        try (FileInputStream in = new FileInputStream("in.txt")) {
-            System.out.println(in.readAllBytes().length); // 5
-        }
-    }
-}
+<div style="height:150px; background-image: linear-gradient(to right, red, yellow)"></div>
 ```
-### FileOutputSystem
-#### Code Snipet 1: Menulis teks sebagai byte
+#### Code Snipet 3: diagonal
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileOutputStream out = new FileOutputStream("out.txt")) {
-            out.write("Halo".getBytes());
-        }
-    }
-}
+<div style="height:150px; background-image: linear-gradient(to bottom right, red, yellow)"></div>
 ```
-#### Code Snipet 2: Menulis 1 byte
+#### Code Snipet 4: memakai sudut
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileOutputStream out = new FileOutputStream("out.txt")) {
-            out.write(66); // huruf B
-        }
-    }
-}
+<div style="height:150px; background-image: linear-gradient(45deg, blue, white)"></div>
 ```
-#### Code Snipet 3: `interface` class
+#### Code Snipet 5: gradasi yang berulang
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileOutputStream out = new FileOutputStream("out.txt", true)) {
-            out.write(" tambahan".getBytes());
-        }
-    }
-}
+<div style="height:150px; background-image: repeating-linear-gradient(red, yellow 10%, green 20%)"></div>
 ```
-#### Code Snipet 4: Menulis beberapa baris
+### Gradient Radial
+#### Code Snipet 1: radial sederhana
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileOutputStream out = new FileOutputStream("baris.txt")) {
-            out.write("Satu\nDua\n".getBytes());
-        }
-    }
-}
+<div style="height:150px; background-image: radial-gradient(red, yellow, green)"></div>
 ```
-#### Code Snipet 5: Menyalin file
+#### Code Snipet 2: bentuk lingkaran
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("asal.txt")) {
-            w.write("Isi file");
-        }
-        try (FileInputStream in = new FileInputStream("asal.txt");
-             FileOutputStream out = new FileOutputStream("salinan.txt")) {
-            int b;
-            while ((b = in.read()) != -1) out.write(b);
-        }
-    }
-}
+<div style="height:150px; background-image: radial-gradient(circle, red, yellow, green)"></div>
 ```
-### BufferedReader
-#### Code Snipet 1: Membaca 1 baris
+#### Code Snipet 3: posisi warna berbeda
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("br.txt")) {
-            w.write("Baris satu");
-        }
-        try (BufferedReader br = new BufferedReader(new FileReader("br.txt"))) {
-            System.out.println(br.readLine());
-        }
-    }
-}
+<div style="height:150px; background-image: radial-gradient(red 5%, yellow 15%, green 60%)"></div>
 ```
-#### Code Snipet 2: Membaca semua baris
+#### Code Snipet 4: mengatur titik pusat
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("br.txt")) {
-            w.write("A\nB\nC");
-        }
-        try (BufferedReader br = new BufferedReader(new FileReader("br.txt"))) {
-            String line;
-            while ((line = br.readLine()) != null) System.out.println(line);
-        }
-    }
-}
+<div style="height:150px; background-image: radial-gradient(circle at 20% 30%, white, blue)"></div>
 ```
-#### Code Snipet 3: Menghitung jumlah baris
+#### Code Snipet 5: gradasi berulang
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("br.txt")) {
-            w.write("A\nB\nC");
-        }
-        try (BufferedReader br = new BufferedReader(new FileReader("br.txt"))) {
-            System.out.println(br.lines().count()); // 3
-        }
-    }
-}
+<div style="height:150px; background-image: repeating-radial-gradient(red, yellow 10%, green 15%)"></div>
 ```
-#### Code Snipet 4: Membaca satu karakter
+### Conic Gradient
+#### Code Snipet 1: Tiga warna
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (FileWriter w = new FileWriter("br.txt")) {
-            w.write("Java");
-        }
-        try (BufferedReader br = new BufferedReader(new FileReader("br.txt"))) {
-            System.out.println((char) br.read()); // J
-        }
-    }
-}
+<div style="height:150px; background-image: conic-gradient(red, yellow, green)"></div>
 ```
-#### Code Snipet 5: Membaca input keyboard
+#### Code Snipet 2: Lima warna
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        System.out.print("Nama: ");
-        System.out.println("Halo " + br.readLine());
-    }
-}
+<div style="height:150px; background-image: conic-gradient(red, yellow, green, blue, black)"></div>
 ```
-### BufferedWriter
-#### Code Snipet 1: Menulis teks
+#### Code Snipet 3: Dengan derajat
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("bw.txt"))) {
-            bw.write("Halo");
-        }
-    }
-}
+<div style="height:150px; background-image: conic-gradient(red 45deg, yellow 90deg, green 210deg)"></div>
 ```
-#### Code Snipet 2: Menulis beberapa baris dengan `newLine()`
+#### Code Snipet 4: Sudut awal
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("bw.txt"))) {
-            bw.write("Baris satu");
-            bw.newLine();
-            bw.write("Baris dua");
-        }
-    }
-}
+<div style="height:150px; background-image: conic-gradient(from 90deg, red, yellow, green)"></div>
 ```
-#### Code Snipet 3: Menambahkan isi
+#### Code Snipet 5: Diagram lingkaran
 ```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("bw.txt", true))) {
-            bw.newLine();
-            bw.write("Baris tambahan");
-        }
-    }
-}
-```
-#### Code Snipet 4: Menulis isi array
-```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        String[] buah = {"Apel", "Mangga"};
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("buah.txt"))) {
-            for (String b : buah) {
-                bw.write(b);
-                bw.newLine();
-            }
-        }
-    }
-}
-```
-#### Code Snipet 5: Memakai flush() untuk mengosongkan buffer ke tujuan
-```
-import java.io.*;
-
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter("bw.txt"))) {
-            bw.write("Disimpan sekarang");
-            bw.flush(); // isi buffer langsung ditulis
-        }
-    }
-}
+<div style="width:150px; height:150px; border-radius:50%; background-image: conic-gradient(red 0deg 120deg, yellow 120deg 240deg, green 240deg 360deg)"></div>
 ```
 
 ## Security and Privacy
-- Jangan memakai nama file dari pengguna tanpa diperiksa terlebih dahulu.
-- Jangan menyimpan kata sandi di file teks biasa.
+- Tidak ada dampak keamanan yang cukup signifikan dari contoh di atas. Untuk mempermudah membaca, pastikan kontras teks cukup.
 
 ## Technical Summary
-- `try-with-resources` yaitu untuk menutup stream secara otomatis.
-- Gunakan byte stream untuk data biner dan character stream untuk teks.
+- Gradient dianggap gambar, jadi tidak bisa dipakai di background-color.
 
 ## Spesifications
-- Bahasa: Java 9 atau lebih baru
-- Paket: `java.io`
+- Bahasa: CSS
+
 
 ## Compability
 Teknologi | Keterangan | 
 | --- | --- | 
-| Windows, macOS, Linux | Didukung melalui JVM| 
-| Compiler online | Akses file bisa dibatasi | 
+| Browser | Mendukung| 
+| Internet Explorer | Tidak mendukung Conic Gradient | 
 
 
 ## Reference
-- W3Schools. (n.d.). Java I/O streams. https://www.w3schools.com/java/java_io_streams.asp
-- W3Schools. (n.d.). Java FileInputStream. https://www.w3schools.com/java/java_fileinputstream.asp
-- W3Schools. (n.d.). Java FileOutputStream. https://www.w3schools.com/JAVA/java_fileoutputstream.asp
-- W3Schools. (n.d.). Java BufferedReader. https://www.w3schools.com/java/java_bufferedreader.asp
-- W3Schools. (n.d.). Java BufferedWriter methods. https://www.w3schools.com/java/java_ref_bufferedwriter.asp
+- W3Schools. (n.d.). CSS colors. https://www.w3schools.com/css/css_colors.asp
+- W3Schools. (n.d.). CSS color keywords. https://www.w3schools.com/css/css_colors_keywords.asp
+- W3Schools. (n.d.). CSS gradients. https://www.w3schools.com/css/css3_gradients.asp
+- W3Schools. (n.d.). CSS radial-gradient() function. https://www.w3schools.com/cssref/func_radial-gradient.php
+- W3Schools. (n.d.). CSS conic gradients. https://www.w3schools.com/css/css3_gradients_conic.asp
 
 
 
