@@ -1,7 +1,7 @@
 ---
 date: 2026-12-28 T09:00:00+07:00
 title: "Letter Spacing (Tracking) dan Line Height (Leading"
-group: "mariaDB"
+group: "Tailwind"
 sorts: 1
 terms: "programming"
 owner: Mutiara Firsty Medinna
@@ -9,79 +9,101 @@ description: "Penjelasan dan contoh tracking dan leading pada Tailwind CSS v2"
 ---
 
 ## General
-OPTIMIZE TABLE yaitu adalah perintah mariaDB untuk merawat tabel, fungsi utamanya ada dua:
-- Defragmentasi, yaitu merapikan file data dan mengambil kembali ruang yang tidak terpakai.
-- Memperbarui fulltext index InnoDB.
-### Syntax mariaDB:
-```
-OPTIMIZE [NO_WRITE_TO_BINLOG | LOCAL] TABLE
-    nama_tabel [, nama_tabel] ...
-    [WAIT n | NOWAIT]
-```
+### Letter Spacing (Tracking)
+- Yaitu untuk mengatur jarak antarhuruf. Mulai dari yang paling rapat (tracking-tighter) hingga paling renggang (tracking-widest)
+### Line Height (Leading)
+- Untuk mengatur tinggi baris, ada dua jenis yaitu Relatif (leading-none sampai leading-loose) yang mengikuti ukuran font dan Tetap (leading-3 sampai leading-10) yang tidak bergantung pada ukuran font
 ## Attribute
-- `NO_WRITE_TO_BINLOG / LOCAL`: Perintah tidak dicatat di binary log
-- `WAIT n`:	Menunggu lock paling lama n detik
-- `NOWAIT`: Tidak menunggu lock
-- `innodb_optimize_fulltext_only`:	Jika bernilai 1, hanya fulltext index yang dirapikan
+ Class | CSS |
+ | --- | --- | 
+| tracking-tighter | letter-spacing: -0.05em |
+| tracking-tight | letter-spacing: -0.025em |
+| tracking-normal |	letter-spacing: 0em |
+| tracking-wide | letter-spacing: 0.025em |
+| tracking-wider | letter-spacing: 0.05em |
+| tracking-widest |	letter-spacing: 0.1em |
+| leading-none| line-height: 1 |
+| leading-tight	| line-height: 1.25 |
+| leading-snug | line-height: 1.375 |
+| leading-normal | line-height: 1.5 |
+| leading-relaxed |	line-height: 1.625 |
+| leading-loose	| line-height: 2 |
+| leading-3	| line-height: .75rem |
+| leading-4	| line-height: 1rem |
+| leading-5	| line-height: 1.25rem |
+| leading-6 | line-height: 1.5rem |
+| leading-7	| line-height: 1.75rem |
+| leading-8	| line-height: 2rem |
+| leading-9 | line-height: 2.25rem |
+| leading-10 | line-height: 2.5rem |
 ## Example
-
-#### Code Snipet 1: Mengoptimalkan satu tabel setelah data dihapus.
+### Letter Spacing (Tracking)
+#### Code Snipet 1: huruf dirapatkan
 ```
-CREATE TABLE produk (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nama VARCHAR(100),
-    deskripsi TEXT,
-    FULLTEXT (deskripsi)
-) ENGINE=InnoDB;
-
-INSERT INTO produk (nama, deskripsi) VALUES
-    ('Buku', 'Buku tulis'), ('Pensil', 'Pensil kayu'), ('Tas', 'Tas sekolah');
-DELETE FROM produk WHERE nama = 'Pensil';
-
-OPTIMIZE TABLE produk;
+<p class="tracking-tighter">Halo Tailwind</p>
+<p class="tracking-tight">Halo Tailwind</p>
 ```
-#### Code Snipet 2: Mengoptimalkan beberapa tabel sekaligus
+#### Code Snipet 2: Jarak normal
 ```
-CREATE TABLE pelanggan (id INT PRIMARY KEY, nama VARCHAR(100)) ENGINE=InnoDB;
-
-OPTIMIZE TABLE produk, pelanggan;
+<p class="tracking-normal">Halo Tailwind</p>;
 ```
-#### Code Snipet 3: `spawn()` tidak mencatat ke binary log
+#### Code Snipet 3: Huruf direnggangkan
 ```
-OPTIMIZE LOCAL TABLE produk;
+<p class="tracking-wide">Halo Tailwind</p>
+<p class="tracking-wider">Halo Tailwind</p>
+<p class="tracking-widest">Halo Tailwind</p>
 ```
-#### Code Snipet 4: Membatasi waktu tunggu lock menjadi 5 detik
+#### Code Snipet 4: Judul huruf besar
 ```
-OPTIMIZE TABLE produk WAIT 5;
+<h1 class="text-2xl font-bold uppercase tracking-widest">Pengumuman</h1>
 ```
-#### Code Snipet 5: Memperbarui fulltext index saja lalu mengembalikan pengaturan
+#### Code Snipet 5: Berubah tergantung lebar layar
 ```
-SET GLOBAL innodb_optimize_fulltext_only = 1;
-OPTIMIZE TABLE produk;
-SET GLOBAL innodb_optimize_fulltext_only = 0;
+<p class="tracking-tight md:tracking-wide">Ubah lebar browser</p>
+```
+### Line Height (Leading)
+#### Code Snipet 1: Jarak baris rapat
+```
+<p class="w-64 leading-none">Belajar Tailwind itu seru. Teks ini sengaja dibuat agak panjang supaya jarak antarbarisnya terlihat.</p>
+```
+#### Code Snipet 2: Jarak baris normal
+```
+<p class="w-64 leading-normal">Belajar Tailwind itu seru. Teks ini sengaja dibuat agak panjang supaya jarak antarbarisnya terlihat.</p>
+```
+#### Code Snipet 3: Jarak baris longgar
+```
+<p class="w-64 leading-loose">Belajar Tailwind itu seru. Teks ini sengaja dibuat agak panjang supaya jarak antarbarisnya terlihat.</p>
+```
+#### Code Snipet 4: Tinggi baris tetap
+```
+<p class="w-64 leading-10">Belajar Tailwind itu seru. Teks ini sengaja dibuat agak panjang supaya jarak antarbarisnya terlihat.</p>
+```
+#### Code Snipet 5: Jarak baris sama ukuran huruf diatur berubah bersama sesuai lebar layar
+```
+<p class="text-lg leading-snug md:text-xl md:leading-loose">Belajar Tailwind itu seru. Teks ini sengaja dibuat agak panjang supaya jarak antarbarisnya terlihat.</p>
 ```
 
 ## Security and Privacy
-- Jangan memasukkan input pengguna langsung ke exec() karena bisa terjadi command injection.
+- Tidak ada dampak keamanan atau privasi yang khusus dari Tailwind ini
 
 ## Technical Summary
-- Child Process dan Cluster memakai proses terpisah dengan memori masing-masing.
-- Worker Threads berjalan dalam satu proses dan bisa berbagi memori.
+- Secara bawaan hanya varian responsif yang dibuat.
+- Nilai baru bisa ditambahkan lewat letterSpacing dan lineHeight di tailwind.config.js.
 
 ## Spesifications
-- Bahasa: Node.js atau lebih baru
+- Framework: Tailwind CSS v2
 
 
 ## Compability
 Teknologi | Keterangan | 
 | --- | --- | 
-| mariaDB | Mendukung semua contoh | 
-| MySQL | Ada optimize table, tapi tidak mendukung | 
-| SQL Server | Tidak ada perintah | 
+| Tailwind CSS v2 | Class dasar tetap ada, konfigurasinya bisa berbeda | 
+| Tailwind CSS v3 ke atas | Ada optimize table, tapi tidak mendukung | 
+| CSS biasa  | Setara dengan letter-spacing dan line-height | 
 
 
 ## Reference
-- MariaDB. (n.d.). Table statements. MariaDB Documentation. https://mariadb.com/docs/server/reference/sql-statements/table-statements
-- MariaDB. (n.d.). OPTIMIZE TABLE. MariaDB Documentation. https://mariadb.com/docs/server/ha-and-performance/optimization-and-tuning/optimizing-tables/optimize-table
+- Tailwind CSS. (n.d.). Letter spacing (Version 2). https://v2.tailwindcss.com/docs/letter-spacing
+- Tailwind CSS. (n.d.). Line height (Version 2). https://v2.tailwindcss.com/docs/line-height
 
 
